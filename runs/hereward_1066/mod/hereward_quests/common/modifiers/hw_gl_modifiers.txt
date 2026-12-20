@@ -1,0 +1,9 @@
+hw_gl_kings_eye_modifier = {
+	intrigue = 2
+	monthly_prestige = 0.5
+}
+
+hw_gl_hunted_modifier = {
+	prowess = 2
+	stress_gain_mult = 0.1
+}

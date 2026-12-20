@@ -1,0 +1,130 @@
+{
+ "quest": "hw_gl",
+ "pass": false,
+ "fail": 2,
+ "warn": 2,
+ "issues": [
+  {
+   "stage": "S2",
+   "code": "fact_age",
+   "severity": "fail",
+   "where": "facts",
+   "msg": "claim_1_holder 나이 43 ≠ 세이브 34"
+  },
+  {
+   "stage": "S3",
+   "code": "dominated",
+   "severity": "fail",
+   "where": "hw_gl.2",
+   "msg": "a가 b보다 모든 면에서 낫다 (정답이 있는 선택)"
+  },
+  {
+   "stage": "S3",
+   "code": "flag_never_read",
+   "severity": "warn",
+   "where": "flags",
+   "msg": "설정만 되고 쓰이지 않는 플래그(끊긴 후속): hw_gl_told_king"
+  },
+  {
+   "stage": "S3",
+   "code": "flag_never_read",
+   "severity": "warn",
+   "where": "flags",
+   "msg": "설정만 되고 쓰이지 않는 플래그(끊긴 후속): hw_gl_blackmail"
+  }
+ ],
+ "paths": [
+  {
+   "path": [
+    "hw_gl.1.a",
+    "hw_gl.2.a"
+   ],
+   "end": {
+    "gold": 90.0,
+    "prestige": 890.0,
+    "piety": 150.0,
+    "stress": 0,
+    "flags": [
+     "hw_gl_investigating",
+     "hw_gl_told_king"
+    ],
+    "modifiers": {
+     "hw_gl_kings_eye_modifier": 3
+    },
+    "relations": {},
+    "decisions": []
+   }
+  },
+  {
+   "path": [
+    "hw_gl.1.a",
+    "hw_gl.2.b"
+   ],
+   "end": {
+    "gold": 90.0,
+    "prestige": 810.0,
+    "piety": 150.0,
+    "stress": 1,
+    "flags": [
+     "hw_gl_told_king"
+    ],
+    "modifiers": {},
+    "relations": {},
+    "decisions": []
+   }
+  },
+  {
+   "path": [
+    "hw_gl.1.b",
+    "hw_gl.3.a"
+   ],
+   "end": {
+    "gold": 190.0,
+    "prestige": 850.0,
+    "piety": 150.0,
+    "stress": 0,
+    "flags": [
+     "hw_gl_blackmail"
+    ],
+    "modifiers": {
+     "hw_gl_hunted_modifier": 2
+    },
+    "relations": {
+     "claim_1_holder": "rival"
+    },
+    "decisions": []
+   }
+  },
+  {
+   "path": [
+    "hw_gl.1.b",
+    "hw_gl.3.b"
+   ],
+   "end": {
+    "gold": 140.0,
+    "prestige": 750.0,
+    "piety": 150.0,
+    "stress": 1,
+    "flags": [],
+    "modifiers": {},
+    "relations": {},
+    "decisions": []
+   }
+  },
+  {
+   "path": [
+    "hw_gl.1.c"
+   ],
+   "end": {
+    "gold": 90.0,
+    "prestige": 790.0,
+    "piety": 150.0,
+    "stress": -1,
+    "flags": [],
+    "modifiers": {},
+    "relations": {},
+    "decisions": []
+   }
+  }
+ ]
+}

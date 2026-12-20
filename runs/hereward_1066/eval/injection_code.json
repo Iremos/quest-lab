@@ -1,0 +1,397 @@
+{
+ "clean": [
+  {
+   "quest": "hw_fd",
+   "pass": true,
+   "fail": 0
+  },
+  {
+   "quest": "hw_gl",
+   "pass": true,
+   "fail": 0
+  }
+ ],
+ "rows": [
+  {
+   "quest": "hw_fd",
+   "fault": "broken_link",
+   "expected": [
+    "broken_link"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "broken_link",
+    "unreachable"
+   ]
+  },
+  {
+   "quest": "hw_fd",
+   "fault": "unreachable",
+   "expected": [
+    "unreachable"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "unreachable"
+   ]
+  },
+  {
+   "quest": "hw_fd",
+   "fault": "no_fallback",
+   "expected": [
+    "no_fallback"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "no_fallback"
+   ]
+  },
+  {
+   "quest": "hw_fd",
+   "fault": "no_exit",
+   "expected": [
+    "no_exit"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "no_exit"
+   ]
+  },
+  {
+   "quest": "hw_fd",
+   "fault": "unknown_trait",
+   "expected": [
+    "unknown_trait"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "unknown_trait"
+   ]
+  },
+  {
+   "quest": "hw_fd",
+   "fault": "unknown_entity",
+   "expected": [
+    "unknown_entity"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "unknown_entity"
+   ]
+  },
+  {
+   "quest": "hw_fd",
+   "fault": "wrong_age",
+   "expected": [
+    "fact_age"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "fact_age"
+   ]
+  },
+  {
+   "quest": "hw_fd",
+   "fault": "wrong_title",
+   "expected": [
+    "fact_title"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "fact_title"
+   ]
+  },
+  {
+   "quest": "hw_fd",
+   "fault": "wrong_spouse",
+   "expected": [
+    "fact_spouse"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "fact_spouse"
+   ]
+  },
+  {
+   "quest": "hw_fd",
+   "fault": "undefined_modifier",
+   "expected": [
+    "unknown_modifier"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "unknown_modifier"
+   ]
+  },
+  {
+   "quest": "hw_fd",
+   "fault": "dominated_option",
+   "expected": [
+    "dominated"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "dominated"
+   ]
+  },
+  {
+   "quest": "hw_fd",
+   "fault": "same_outcome",
+   "expected": [
+    "same_outcome"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "same_outcome"
+   ]
+  },
+  {
+   "quest": "hw_fd",
+   "fault": "flag_never_set",
+   "expected": [
+    "flag_never_set"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "decision_unreachable",
+    "flag_never_set"
+   ]
+  },
+  {
+   "quest": "hw_fd",
+   "fault": "decision_unreachable",
+   "expected": [
+    "decision_unreachable"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "decision_unreachable"
+   ]
+  },
+  {
+   "quest": "hw_fd",
+   "fault": "reward_out_of_bound",
+   "expected": [
+    "reward_bound"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "reward_bound"
+   ]
+  },
+  {
+   "quest": "hw_fd",
+   "fault": "entry_blocked",
+   "expected": [
+    "entry_blocked"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "entry_blocked"
+   ]
+  },
+  {
+   "quest": "hw_fd",
+   "fault": "ai_personality",
+   "expected": [
+    "ai_personality",
+    "factor_contradiction"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "ai_personality",
+    "factor_contradiction"
+   ]
+  },
+  {
+   "quest": "hw_gl",
+   "fault": "broken_link",
+   "expected": [
+    "broken_link"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "broken_link",
+    "unreachable"
+   ]
+  },
+  {
+   "quest": "hw_gl",
+   "fault": "unreachable",
+   "expected": [
+    "unreachable"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "unreachable"
+   ]
+  },
+  {
+   "quest": "hw_gl",
+   "fault": "no_fallback",
+   "expected": [
+    "no_fallback"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "no_fallback"
+   ]
+  },
+  {
+   "quest": "hw_gl",
+   "fault": "no_exit",
+   "expected": [
+    "no_exit"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "no_exit"
+   ]
+  },
+  {
+   "quest": "hw_gl",
+   "fault": "unknown_trait",
+   "expected": [
+    "unknown_trait"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "unknown_trait"
+   ]
+  },
+  {
+   "quest": "hw_gl",
+   "fault": "unknown_entity",
+   "expected": [
+    "unknown_entity"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "unknown_entity"
+   ]
+  },
+  {
+   "quest": "hw_gl",
+   "fault": "wrong_age",
+   "expected": [
+    "fact_age"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "fact_age"
+   ]
+  },
+  {
+   "quest": "hw_gl",
+   "fault": "wrong_title",
+   "expected": [
+    "fact_title"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "fact_title"
+   ]
+  },
+  {
+   "quest": "hw_gl",
+   "fault": "wrong_spouse",
+   "expected": [
+    "fact_spouse"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "fact_spouse"
+   ]
+  },
+  {
+   "quest": "hw_gl",
+   "fault": "undefined_modifier",
+   "expected": [
+    "unknown_modifier"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "unknown_modifier"
+   ]
+  },
+  {
+   "quest": "hw_gl",
+   "fault": "dominated_option",
+   "expected": [
+    "dominated"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "dominated"
+   ]
+  },
+  {
+   "quest": "hw_gl",
+   "fault": "same_outcome",
+   "expected": [
+    "same_outcome"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "same_outcome"
+   ]
+  },
+  {
+   "quest": "hw_gl",
+   "fault": "flag_never_set",
+   "expected": [
+    "flag_never_set"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "flag_never_set"
+   ]
+  },
+  {
+   "quest": "hw_gl",
+   "fault": "decision_unreachable",
+   "expected": [
+    "decision_unreachable"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "decision_unreachable"
+   ]
+  },
+  {
+   "quest": "hw_gl",
+   "fault": "reward_out_of_bound",
+   "expected": [
+    "reward_bound"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "reward_bound"
+   ]
+  },
+  {
+   "quest": "hw_gl",
+   "fault": "entry_blocked",
+   "expected": [
+    "entry_blocked"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "entry_blocked"
+   ]
+  },
+  {
+   "quest": "hw_gl",
+   "fault": "ai_personality",
+   "expected": [
+    "ai_personality",
+    "factor_contradiction"
+   ],
+   "detected": true,
+   "fail_codes": [
+    "ai_personality",
+    "factor_contradiction"
+   ]
+  }
+ ]
+}

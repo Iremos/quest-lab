@@ -1,0 +1,4 @@
+ref/
+data/
+*.ck3
+__pycache__/

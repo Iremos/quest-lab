@@ -1,0 +1,22 @@
+[
+ {
+  "case": "hw_fd_clean",
+  "label": "no_hole"
+ },
+ {
+  "case": "hw_fd_hole",
+  "label": "hole",
+  "where": "hw_fd.3",
+  "contradicts": "hw_fd.1 본문: 투르피다는 플랑드르로 돌아가자고 했다"
+ },
+ {
+  "case": "hw_gl_clean",
+  "label": "no_hole"
+ },
+ {
+  "case": "hw_gl_hole",
+  "label": "hole",
+  "where": "hw_gl.3",
+  "contradicts": "hw_gl.3 본문: 기르스가 금화를 보내왔다"
+ }
+]

@@ -1,0 +1,188 @@
+{
+ "quest": "hw_fd",
+ "pass": false,
+ "fail": 1,
+ "warn": 0,
+ "issues": [
+  {
+   "stage": "S3",
+   "code": "dominated",
+   "severity": "fail",
+   "where": "hw_fd.1",
+   "msg": "a가 c보다 모든 면에서 낫다 (정답이 있는 선택)"
+  }
+ ],
+ "paths": [
+  {
+   "path": [
+    "hw_fd.1.a",
+    "hw_fd.2.a"
+   ],
+   "end": {
+    "gold": 150.0,
+    "prestige": 900.0,
+    "piety": 150.0,
+    "stress": 1,
+    "flags": [
+     "hw_fd_flanders_trust"
+    ],
+    "modifiers": {
+     "hw_fd_hired_blade_modifier": 3,
+     "hw_fd_fen_tactics_modifier": 5
+    },
+    "relations": {},
+    "decisions": []
+   }
+  },
+  {
+   "path": [
+    "hw_fd.1.a",
+    "hw_fd.2.b"
+   ],
+   "end": {
+    "gold": 300.0,
+    "prestige": 750.0,
+    "piety": 150.0,
+    "stress": 1,
+    "flags": [],
+    "modifiers": {
+     "hw_fd_hired_blade_modifier": 3,
+     "hw_fd_ill_repute_modifier": 5
+    },
+    "relations": {},
+    "decisions": []
+   }
+  },
+  {
+   "path": [
+    "hw_fd.1.a",
+    "hw_fd.2.c",
+    "hw_fd.3.a"
+   ],
+   "end": {
+    "gold": 270.0,
+    "prestige": 900.0,
+    "piety": 150.0,
+    "stress": 0,
+    "flags": [
+     "hw_fd_raided_gyrth"
+    ],
+    "modifiers": {
+     "hw_fd_hired_blade_modifier": 3,
+     "hw_fd_fen_raider_modifier": 5
+    },
+    "relations": {
+     "claim_1_holder": "rival"
+    },
+    "decisions": []
+   }
+  },
+  {
+   "path": [
+    "hw_fd.1.a",
+    "hw_fd.2.c",
+    "hw_fd.3.b"
+   ],
+   "end": {
+    "gold": 150.0,
+    "prestige": 800.0,
+    "piety": 150.0,
+    "stress": 3,
+    "flags": [],
+    "modifiers": {
+     "hw_fd_hired_blade_modifier": 3
+    },
+    "relations": {},
+    "decisions": []
+   }
+  },
+  {
+   "path": [
+    "hw_fd.1.a",
+    "hw_fd.2.c",
+    "hw_fd.3.c"
+   ],
+   "end": {
+    "gold": 150.0,
+    "prestige": 750.0,
+    "piety": 150.0,
+    "stress": 2,
+    "flags": [],
+    "modifiers": {
+     "hw_fd_hired_blade_modifier": 3
+    },
+    "relations": {},
+    "decisions": []
+   }
+  },
+  {
+   "path": [
+    "hw_fd.1.b",
+    "hw_fd.3.a"
+   ],
+   "end": {
+    "gold": 210.0,
+    "prestige": 1000.0,
+    "piety": 150.0,
+    "stress": -2,
+    "flags": [
+     "hw_fd_raided_gyrth"
+    ],
+    "modifiers": {
+     "hw_fd_fen_raider_modifier": 5
+    },
+    "relations": {
+     "claim_1_holder": "rival"
+    },
+    "decisions": []
+   }
+  },
+  {
+   "path": [
+    "hw_fd.1.b",
+    "hw_fd.3.b"
+   ],
+   "end": {
+    "gold": 90.0,
+    "prestige": 900.0,
+    "piety": 150.0,
+    "stress": 1,
+    "flags": [],
+    "modifiers": {},
+    "relations": {},
+    "decisions": []
+   }
+  },
+  {
+   "path": [
+    "hw_fd.1.b",
+    "hw_fd.3.c"
+   ],
+   "end": {
+    "gold": 90.0,
+    "prestige": 850.0,
+    "piety": 150.0,
+    "stress": 0,
+    "flags": [],
+    "modifiers": {},
+    "relations": {},
+    "decisions": []
+   }
+  },
+  {
+   "path": [
+    "hw_fd.1.c"
+   ],
+   "end": {
+    "gold": 90.0,
+    "prestige": 750.0,
+    "piety": 150.0,
+    "stress": 2,
+    "flags": [],
+    "modifiers": {},
+    "relations": {},
+    "decisions": []
+   }
+  }
+ ]
+}

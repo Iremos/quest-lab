@@ -1,0 +1,92 @@
+{
+  "id": "hw_gl",
+  "version": 1,
+  "concept": "c5",
+  "title": "기르스의 밀서",
+  "uses": ["player", "claim_1_holder", "k_norway_holder", "k_england_holder"],
+  "facts_asserted": [
+    {"type": "holds_title", "char": "claim_1_holder", "title": "c_cambridgeshire"},
+    {"type": "holds_title", "char": "k_england_holder", "title": "k_england"},
+    {"type": "holds_title", "char": "k_norway_holder", "title": "k_norway"},
+    {"type": "age", "char": "claim_1_holder", "value": 43}
+  ],
+  "modifiers": [
+    {"key": "hw_gl_kings_eye_modifier", "desc": "왕의 눈길", "effects": {"intrigue": 2, "monthly_prestige": 0.5}},
+    {"key": "hw_gl_hunted_modifier", "desc": "쫓기는 몸", "effects": {"prowess": 2, "stress_gain_mult": 0.1}}
+  ],
+  "decisions": [
+    {"key": "hw_gl_expose_gyrth_decision", "title": "기르스의 내통을 폭로한다", "requires_flags": ["hw_gl_investigating"]}
+  ],
+  "events": [
+    {
+      "id": "hw_gl.1", "entry": true,
+      "title": "늪지의 전령",
+      "desc": "부하들이 늪지에서 낯선 전령을 끌고 왔다. 품에서 나온 편지는 {k_norway_holder}가 케임브리지셔의 영주 {claim_1_holder}에게 보내는 것이었다. 마흔셋의 그 영주가 북쪽의 왕과 무엇을 주고받는지, 편지만으로는 진위를 알 수 없다.",
+      "portraits": ["player", "claim_1_holder"],
+      "trigger": [{"cond": "has_trait", "trait": "adventurer"}],
+      "options": [
+        {"id": "a", "text": "{k_england_holder} 왕에게 가져간다.", "tone": "duty",
+         "effects": [
+           {"type": "add_opinion", "target": "k_england_holder", "value": 20},
+           {"type": "add_prestige", "value": 60},
+           {"type": "add_flag", "key": "hw_gl_told_king", "days": 365},
+           {"type": "trigger_event", "event": "hw_gl.2", "days": 20}],
+         "ai": {"base": 100, "trait_factors": {"honest": 1.5, "deceitful": 0.5}}},
+        {"id": "b", "text": "{claim_1_holder}에게 편지 사본을 보낸다. 값은 알아서 치르겠지.", "tone": "deceit",
+         "effects": [
+           {"type": "add_hook", "target": "claim_1_holder", "hook": "strong_hook"},
+           {"type": "add_gold", "value": 100},
+           {"type": "add_flag", "key": "hw_gl_blackmail", "days": 1825},
+           {"type": "stress", "level": "minor_gain"},
+           {"type": "trigger_event", "event": "hw_gl.3", "days": 30}],
+         "ai": {"base": 100, "trait_factors": {"honest": 0.2, "ambitious": 1.5, "deceitful": 2}}},
+        {"id": "c", "text": "전령을 목매달고 편지를 불태운다.", "tone": "rage",
+         "effects": [
+           {"type": "add_prestige", "value": 40},
+           {"type": "stress", "level": "minor_loss"}],
+         "ai": {"base": 100, "trait_factors": {"wrathful": 2, "compassionate": 0.2, "calm": 0.5}}}
+      ]
+    },
+    {
+      "id": "hw_gl.2",
+      "title": "왕의 웃음",
+      "desc": "{k_england_holder}은 편지를 끝까지 읽고 웃었다. \"위조로군. 그런데 이걸 들고 온 자네는 누구 편인가?\" 왕의 눈이 나에게 머문다.",
+      "portraits": ["player", "k_england_holder"],
+      "options": [
+        {"id": "a", "text": "\"제가 직접 캐내 보이겠습니다.\"", "tone": "bold",
+         "conditions": [{"cond": "min_skill", "skill": "intrigue", "value": 8}],
+         "effects": [
+           {"type": "add_flag", "key": "hw_gl_investigating", "days": 730},
+           {"type": "add_modifier", "key": "hw_gl_kings_eye_modifier", "years": 3},
+           {"type": "add_prestige", "value": 80}],
+         "ai": {"base": 100, "trait_factors": {"ambitious": 1.5, "craven": 0.3}}},
+        {"id": "b", "text": "\"폐하의 판단이 옳겠지요.\" 물러난다.", "tone": "caution",
+         "effects": [
+           {"type": "add_opinion", "target": "k_england_holder", "value": -10},
+           {"type": "stress", "level": "minor_gain"}],
+         "ai": {"base": 100, "trait_factors": {"ambitious": 0.5, "craven": 2}}}
+      ]
+    },
+    {
+      "id": "hw_gl.3",
+      "title": "답장 대신 칼",
+      "desc": "{claim_1_holder}는 금화를 보내왔다. 그리고 며칠 뒤, 그의 사람들이 늪지 어귀에서 내 행방을 묻고 다닌다는 소식이 들렸다.",
+      "portraits": ["player", "claim_1_holder"],
+      "options": [
+        {"id": "a", "text": "\"먼저 치는 쪽이 산다.\"", "tone": "vengeance",
+         "effects": [
+           {"type": "set_relation", "relation": "rival", "target": "claim_1_holder"},
+           {"type": "add_modifier", "key": "hw_gl_hunted_modifier", "years": 2},
+           {"type": "add_prestige", "value": 100},
+           {"type": "stress", "level": "minor_loss"}],
+         "ai": {"base": 100, "trait_factors": {"vengeful": 2, "wrathful": 1.5, "craven": 0.2}}},
+        {"id": "b", "text": "편지를 돌려주고 손을 뗀다.", "tone": "mercy",
+         "effects": [
+           {"type": "remove_flag", "key": "hw_gl_blackmail"},
+           {"type": "add_opinion", "target": "claim_1_holder", "value": 15},
+           {"type": "add_gold", "value": -50}],
+         "ai": {"base": 100, "trait_factors": {"vengeful": 0.3, "wrathful": 0.5, "forgiving": 2}}}
+      ]
+    }
+  ]
+}

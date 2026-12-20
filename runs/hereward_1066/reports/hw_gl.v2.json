@@ -1,0 +1,96 @@
+{
+ "quest": "hw_gl",
+ "pass": true,
+ "fail": 0,
+ "warn": 0,
+ "issues": [],
+ "paths": [
+  {
+   "path": [
+    "hw_gl.1.a",
+    "hw_gl.2.a"
+   ],
+   "end": {
+    "gold": 90.0,
+    "prestige": 890.0,
+    "piety": 150.0,
+    "stress": 1,
+    "flags": [
+     "hw_gl_investigating"
+    ],
+    "modifiers": {
+     "hw_gl_kings_eye_modifier": 3
+    },
+    "relations": {},
+    "decisions": []
+   }
+  },
+  {
+   "path": [
+    "hw_gl.1.a",
+    "hw_gl.2.b"
+   ],
+   "end": {
+    "gold": 90.0,
+    "prestige": 810.0,
+    "piety": 150.0,
+    "stress": 1,
+    "flags": [],
+    "modifiers": {},
+    "relations": {},
+    "decisions": []
+   }
+  },
+  {
+   "path": [
+    "hw_gl.1.b",
+    "hw_gl.3.a"
+   ],
+   "end": {
+    "gold": 190.0,
+    "prestige": 850.0,
+    "piety": 150.0,
+    "stress": 0,
+    "flags": [],
+    "modifiers": {
+     "hw_gl_hunted_modifier": 2
+    },
+    "relations": {
+     "claim_1_holder": "rival"
+    },
+    "decisions": []
+   }
+  },
+  {
+   "path": [
+    "hw_gl.1.b",
+    "hw_gl.3.b"
+   ],
+   "end": {
+    "gold": 140.0,
+    "prestige": 750.0,
+    "piety": 150.0,
+    "stress": 1,
+    "flags": [],
+    "modifiers": {},
+    "relations": {},
+    "decisions": []
+   }
+  },
+  {
+   "path": [
+    "hw_gl.1.c"
+   ],
+   "end": {
+    "gold": 90.0,
+    "prestige": 790.0,
+    "piety": 150.0,
+    "stress": -1,
+    "flags": [],
+    "modifiers": {},
+    "relations": {},
+    "decisions": []
+   }
+  }
+ ]
+}

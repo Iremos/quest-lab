@@ -1,0 +1,22 @@
+hw_fd_hired_blade_modifier = {
+	martial = 1
+	monthly_prestige = -0.5
+}
+
+hw_fd_fen_tactics_modifier = {
+	martial = 2
+}
+
+hw_fd_ill_repute_modifier = {
+	diplomacy = -2
+}
+
+hw_fd_fen_raider_modifier = {
+	prowess = 2
+	general_opinion = -5
+}
+
+hw_fd_watchful_modifier = {
+	stewardship = 1
+	intrigue = 1
+}

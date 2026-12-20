@@ -1,0 +1,415 @@
+{
+  "id": "hw_fd",
+  "version": 2,
+  "concept": "c3",
+  "title": "플랑드르의 빚",
+  "uses": [
+    "player",
+    "spouse",
+    "contact_1",
+    "claim_1",
+    "claim_1_holder"
+  ],
+  "facts_asserted": [
+    {
+      "type": "spouse_of",
+      "a": "player",
+      "b": "spouse"
+    },
+    {
+      "type": "age",
+      "char": "spouse",
+      "value": 20
+    },
+    {
+      "type": "holds_title",
+      "char": "contact_1",
+      "title": "d_flanders"
+    },
+    {
+      "type": "holds_title",
+      "char": "claim_1_holder",
+      "title": "c_cambridgeshire"
+    }
+  ],
+  "modifiers": [
+    {
+      "key": "hw_fd_hired_blade_modifier",
+      "desc": "보두앵의 칼",
+      "effects": {
+        "martial": 1,
+        "monthly_prestige": -0.5
+      }
+    },
+    {
+      "key": "hw_fd_fen_tactics_modifier",
+      "desc": "늪지 전술",
+      "effects": {
+        "martial": 2
+      }
+    },
+    {
+      "key": "hw_fd_ill_repute_modifier",
+      "desc": "더러운 손",
+      "effects": {
+        "diplomacy": -2
+      }
+    },
+    {
+      "key": "hw_fd_fen_raider_modifier",
+      "desc": "늪지의 약탈자",
+      "effects": {
+        "prowess": 2,
+        "general_opinion": -5
+      }
+    },
+    {
+      "key": "hw_fd_watchful_modifier",
+      "desc": "정세를 읽는 눈",
+      "effects": {
+        "stewardship": 1,
+        "intrigue": 1
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "key": "hw_fd_press_cambridge_decision",
+      "title": "케임브리지셔를 요구한다",
+      "requires_flags": [
+        "hw_fd_raided_gyrth"
+      ]
+    },
+    {
+      "key": "hw_fd_flanders_patron_decision",
+      "title": "플랑드르 궁정에 자리를 청한다",
+      "requires_flags": [
+        "hw_fd_flanders_trust"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "hw_fd.1",
+      "entry": true,
+      "title": "두 갈래 소식",
+      "desc": "노르웨이의 하랄과 노르망디의 윌리엄이 한꺼번에 잉글랜드를 노린다는 소식이 늪지까지 들어왔다. 스무 살의 {spouse}는 불 앞에서 말했다. \"플랑드르로 돌아가요. {contact_1} 공작은 당신을 기억할 거예요.\" 그 공작은 내게 아직 받을 빚이 있다고 여긴다.",
+      "portraits": [
+        "player",
+        "spouse"
+      ],
+      "trigger": [
+        {
+          "cond": "has_trait",
+          "trait": "adventurer"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "\"{contact_1}에게 다시 칼을 맡기겠소.\"",
+          "tone": "caution",
+          "effects": [
+            {
+              "type": "add_gold",
+              "value": 60
+            },
+            {
+              "type": "add_opinion",
+              "target": "contact_1",
+              "value": 20
+            },
+            {
+              "type": "add_modifier",
+              "key": "hw_fd_hired_blade_modifier",
+              "years": 3
+            },
+            {
+              "type": "stress",
+              "level": "minor_gain"
+            },
+            {
+              "type": "trigger_event",
+              "event": "hw_fd.2",
+              "days": 30
+            }
+          ],
+          "ai": {
+            "base": 100,
+            "trait_factors": {
+              "ambitious": 0.5,
+              "content": 2
+            }
+          }
+        },
+        {
+          "id": "b",
+          "text": "\"잉글랜드가 흔들린다. 혼란은 기회요.\"",
+          "tone": "ambition",
+          "effects": [
+            {
+              "type": "add_prestige",
+              "value": 100
+            },
+            {
+              "type": "add_opinion",
+              "target": "spouse",
+              "value": -15
+            },
+            {
+              "type": "stress",
+              "level": "minor_loss"
+            },
+            {
+              "type": "trigger_event",
+              "event": "hw_fd.3",
+              "days": 20
+            }
+          ],
+          "ai": {
+            "base": 100,
+            "trait_factors": {
+              "ambitious": 2,
+              "content": 0.3
+            }
+          }
+        },
+        {
+          "id": "c",
+          "text": "\"조금 더 지켜봅시다.\"",
+          "tone": "withdraw",
+          "effects": [
+            {
+              "type": "add_opinion",
+              "target": "spouse",
+              "value": 25
+            },
+            {
+              "type": "add_modifier",
+              "key": "hw_fd_watchful_modifier",
+              "years": 2
+            },
+            {
+              "type": "stress",
+              "level": "medium_gain"
+            }
+          ],
+          "ai": {
+            "base": 100,
+            "trait_factors": {
+              "ambitious": 0.2,
+              "content": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hw_fd.2",
+      "title": "공작의 일감",
+      "desc": "{contact_1}은 나를 보자마자 일을 내밀었다. 국경의 강도떼를 쓸어 내든가, 공작과 사이가 나쁜 상인의 짐을 털어 오든가.",
+      "portraits": [
+        "player",
+        "contact_1"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "강도떼를 쓸어 낸다.",
+          "tone": "duty",
+          "conditions": [
+            {
+              "cond": "min_skill",
+              "skill": "martial",
+              "value": 8
+            }
+          ],
+          "effects": [
+            {
+              "type": "add_prestige",
+              "value": 150
+            },
+            {
+              "type": "add_opinion",
+              "target": "contact_1",
+              "value": 15
+            },
+            {
+              "type": "add_modifier",
+              "key": "hw_fd_fen_tactics_modifier",
+              "years": 5
+            },
+            {
+              "type": "add_flag",
+              "key": "hw_fd_flanders_trust",
+              "days": 1825
+            }
+          ],
+          "ai": {
+            "base": 100
+          }
+        },
+        {
+          "id": "b",
+          "text": "상인을 털고 몫을 챙긴다.",
+          "tone": "greed",
+          "effects": [
+            {
+              "type": "add_gold",
+              "value": 150
+            },
+            {
+              "type": "add_opinion",
+              "target": "contact_1",
+              "value": 10
+            },
+            {
+              "type": "add_modifier",
+              "key": "hw_fd_ill_repute_modifier",
+              "years": 5
+            }
+          ],
+          "ai": {
+            "base": 100,
+            "trait_factors": {
+              "greedy": 2,
+              "honest": 0.3
+            }
+          }
+        },
+        {
+          "id": "c",
+          "text": "\"나는 공작의 개가 아니오.\" 잉글랜드로 간다.",
+          "tone": "ambition",
+          "effects": [
+            {
+              "type": "add_opinion",
+              "target": "contact_1",
+              "value": -20
+            },
+            {
+              "type": "trigger_event",
+              "event": "hw_fd.3",
+              "days": 15
+            }
+          ],
+          "ai": {
+            "base": 100,
+            "trait_factors": {
+              "ambitious": 1.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hw_fd.3",
+      "title": "빈 영지",
+      "desc": "케임브리지셔의 영주 {claim_1_holder}가 침략자를 막으려 병력을 남쪽으로 뺐다는 소식이다. 내가 청구권을 가진 그 땅이 지금 거의 비어 있다.",
+      "portraits": [
+        "player",
+        "claim_1_holder"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "\"내 땅을 되찾을 때다.\"",
+          "tone": "vengeance",
+          "effects": [
+            {
+              "type": "set_relation",
+              "relation": "rival",
+              "target": "claim_1_holder"
+            },
+            {
+              "type": "add_prestige",
+              "value": 150
+            },
+            {
+              "type": "add_gold",
+              "value": 120
+            },
+            {
+              "type": "add_modifier",
+              "key": "hw_fd_fen_raider_modifier",
+              "years": 5
+            },
+            {
+              "type": "add_flag",
+              "key": "hw_fd_raided_gyrth",
+              "days": 3650
+            },
+            {
+              "type": "stress",
+              "level": "minor_loss"
+            }
+          ],
+          "ai": {
+            "base": 100,
+            "trait_factors": {
+              "vengeful": 2,
+              "wrathful": 1.5,
+              "compassionate": 0.3
+            }
+          }
+        },
+        {
+          "id": "b",
+          "text": "\"침략자 앞에서는 같은 편이오.\" {claim_1_holder}에게 칼을 빌려준다.",
+          "tone": "duty",
+          "effects": [
+            {
+              "type": "add_opinion",
+              "target": "claim_1_holder",
+              "value": 30
+            },
+            {
+              "type": "add_hook",
+              "target": "claim_1_holder",
+              "hook": "favor_hook"
+            },
+            {
+              "type": "add_prestige",
+              "value": 50
+            },
+            {
+              "type": "stress",
+              "level": "medium_gain"
+            }
+          ],
+          "ai": {
+            "base": 100,
+            "trait_factors": {
+              "vengeful": 0.5
+            }
+          }
+        },
+        {
+          "id": "c",
+          "text": "{spouse}에게 돌아간다.",
+          "tone": "withdraw",
+          "effects": [
+            {
+              "type": "add_opinion",
+              "target": "spouse",
+              "value": 20
+            },
+            {
+              "type": "stress",
+              "level": "minor_gain"
+            }
+          ],
+          "ai": {
+            "base": 100,
+            "trait_factors": {
+              "ambitious": 0.3
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "changelog": [
+    "v2: hw_fd.1.c가 a에 지배됨(S3 dominated) → '지켜본다'에 고유한 대가를 줌: 아내 호감 +25, 2년간 관리 +1 수정치(정세를 읽음). 스트레스는 유지(야심가에게 기다림은 고통)"
+  ]
+}

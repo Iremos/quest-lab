@@ -1,0 +1,52 @@
+[
+ {
+  "quest": "hw_fd",
+  "version": 1,
+  "pass": false,
+  "fail": [
+   "dominated"
+  ],
+  "warn": [],
+  "paths": 9,
+  "changelog": []
+ },
+ {
+  "quest": "hw_fd",
+  "version": 2,
+  "pass": true,
+  "fail": [],
+  "warn": [],
+  "paths": 9,
+  "changelog": [
+   "v2: hw_fd.1.c가 a에 지배됨(S3 dominated) → '지켜본다'에 고유한 대가를 줌: 아내 호감 +25, 2년간 관리 +1 수정치(정세를 읽음). 스트레스는 유지(야심가에게 기다림은 고통)"
+  ]
+ },
+ {
+  "quest": "hw_gl",
+  "version": 1,
+  "pass": false,
+  "fail": [
+   "fact_age",
+   "dominated"
+  ],
+  "warn": [
+   "flag_never_read",
+   "flag_never_read"
+  ],
+  "paths": 5,
+  "changelog": []
+ },
+ {
+  "quest": "hw_gl",
+  "version": 2,
+  "pass": true,
+  "fail": [],
+  "warn": [],
+  "paths": 5,
+  "changelog": [
+   "v2: 기르스 나이 43 → 34 (S2 fact_age, 세이브 대조). 본문 '마흔셋' → '서른넷'",
+   "v2: hw_gl.2.a가 b를 지배(S3 dominated) → 조사에 대가 추가: 스트레스 소폭 증가, 기르스 호감 -20(소문이 퍼짐)",
+   "v2: 쓰이지 않는 플래그 hw_gl_told_king, hw_gl_blackmail 제거 (S3 flag_never_read 경고)"
+  ]
+ }
+]

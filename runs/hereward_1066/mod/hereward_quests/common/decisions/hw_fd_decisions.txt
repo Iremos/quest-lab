@@ -1,0 +1,19 @@
+hw_fd_press_cambridge_decision = {
+	is_shown = {
+		has_character_flag = hw_fd_raided_gyrth
+	}
+	effect = {
+		# TODO: 디시전 결과는 기획 확정 후 작성
+	}
+	ai_check_interval = 0
+}
+
+hw_fd_flanders_patron_decision = {
+	is_shown = {
+		has_character_flag = hw_fd_flanders_trust
+	}
+	effect = {
+		# TODO: 디시전 결과는 기획 확정 후 작성
+	}
+	ai_check_interval = 0
+}

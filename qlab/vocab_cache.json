@@ -1,0 +1,35 @@
+{
+ "modifiers": [
+  "artifact_knight_effectiveness_2_modifier",
+  "artifact_pursue_efficiency_1_modifier",
+  "artifact_raid_speed_4_modifier",
+  "cat_revenge_modifier",
+  "cat_survived_modifier",
+  "ep3_dangerous_fenland_modifier",
+  "ep3_foreign_affairs_modifier",
+  "ep3_harried_modifier",
+  "ep3_hereward_caution_modifier",
+  "ep3_plundered_modifier",
+  "ep3_the_conqueror_modifier",
+  "ep3_the_restful_modifier"
+ ],
+ "hooks": [
+  "indebted_hook"
+ ],
+ "stress": [
+  "major_stress_impact_gain",
+  "medium_stress_impact_gain",
+  "medium_stress_impact_loss",
+  "minor_stress_impact_gain",
+  "minor_stress_impact_loss"
+ ],
+ "vanilla_flags": [
+  "annoyed_flag",
+  "can_have_bell_special_yearly_3000",
+  "happy_flag",
+  "laamp_stay_same_kingdom",
+  "mittens_survives_flag",
+  "recently_got_fp2_event",
+  "temp_powerful_vassal_flag"
+ ]
+}

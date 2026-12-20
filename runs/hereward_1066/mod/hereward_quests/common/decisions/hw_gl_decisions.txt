@@ -1,0 +1,9 @@
+hw_gl_expose_gyrth_decision = {
+	is_shown = {
+		has_character_flag = hw_gl_investigating
+	}
+	effect = {
+		# TODO: 디시전 결과는 기획 확정 후 작성
+	}
+	ai_check_interval = 0
+}

@@ -1,0 +1,207 @@
+# 생성: quest-lab (hw_gl v2) — 세이브 1066.9.15 기준
+namespace = hw_gl
+
+hw_gl.1 = {
+	type = character_event
+	title = hw_gl.1.t
+	desc = hw_gl.1.desc
+	theme = laamp
+	left_portrait = { character = root }
+	right_portrait = { character = scope:claim_1_holder }
+	trigger = {
+		has_trait = adventurer
+	}
+	immediate = {
+		character:132 = { save_scope_as = claim_1_holder }
+		character:102531 = { save_scope_as = k_norway_holder }
+		character:122 = { save_scope_as = k_england_holder }
+	}
+	option = {
+		name = hw_gl.1.a
+		reverse_add_opinion = {
+			target = scope:k_england_holder
+			modifier = pleased_opinion
+			opinion = 20
+		}
+		add_prestige = 60
+		trigger_event = { id = hw_gl.2 days = 20 }
+		ai_chance = {
+			base = 100
+			modifier = {
+				factor = 1.5
+				has_trait = honest
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = deceitful
+			}
+		}
+	}
+	option = {
+		name = hw_gl.1.b
+		add_hook = { target = scope:claim_1_holder type = strong_hook }
+		add_gold = 100
+		trigger_event = { id = hw_gl.3 days = 30 }
+		stress_and_fulfillment_impact = {
+			base = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+			modifier = {
+				factor = 0.2
+				has_trait = honest
+			}
+			modifier = {
+				factor = 1.5
+				has_trait = ambitious
+			}
+			modifier = {
+				factor = 2
+				has_trait = deceitful
+			}
+		}
+	}
+	option = {
+		name = hw_gl.1.c
+		add_prestige = 40
+		stress_and_fulfillment_impact = {
+			base = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 100
+			modifier = {
+				factor = 2
+				has_trait = wrathful
+			}
+			modifier = {
+				factor = 0.2
+				has_trait = compassionate
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = calm
+			}
+		}
+	}
+}
+
+hw_gl.2 = {
+	type = character_event
+	title = hw_gl.2.t
+	desc = hw_gl.2.desc
+	theme = laamp
+	left_portrait = { character = root }
+	right_portrait = { character = scope:k_england_holder }
+	option = {
+		name = hw_gl.2.a
+		trigger = {
+			intrigue >= 8
+		}
+		add_character_flag = { flag = hw_gl_investigating days = 730 }
+		add_character_modifier = { modifier = hw_gl_kings_eye_modifier years = 3 }
+		add_prestige = 80
+		reverse_add_opinion = {
+			target = scope:claim_1_holder
+			modifier = annoyed_opinion
+			opinion = -20
+		}
+		stress_and_fulfillment_impact = {
+			base = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+			modifier = {
+				factor = 1.5
+				has_trait = ambitious
+			}
+			modifier = {
+				factor = 0.3
+				has_trait = craven
+			}
+		}
+	}
+	option = {
+		name = hw_gl.2.b
+		reverse_add_opinion = {
+			target = scope:k_england_holder
+			modifier = annoyed_opinion
+			opinion = -10
+		}
+		stress_and_fulfillment_impact = {
+			base = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+			modifier = {
+				factor = 0.5
+				has_trait = ambitious
+			}
+			modifier = {
+				factor = 2
+				has_trait = craven
+			}
+		}
+	}
+}
+
+hw_gl.3 = {
+	type = character_event
+	title = hw_gl.3.t
+	desc = hw_gl.3.desc
+	theme = laamp
+	left_portrait = { character = root }
+	right_portrait = { character = scope:claim_1_holder }
+	option = {
+		name = hw_gl.3.a
+		scope:claim_1_holder = {
+			set_relation_rival_effect = {
+				TARGET = root
+				REASON = rival_historical # TODO: 유효한 REASON 키 확인
+			}
+		}
+		add_character_modifier = { modifier = hw_gl_hunted_modifier years = 2 }
+		add_prestige = 100
+		stress_and_fulfillment_impact = {
+			base = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 100
+			modifier = {
+				factor = 2
+				has_trait = vengeful
+			}
+			modifier = {
+				factor = 1.5
+				has_trait = wrathful
+			}
+			modifier = {
+				factor = 0.2
+				has_trait = craven
+			}
+		}
+	}
+	option = {
+		name = hw_gl.3.b
+		reverse_add_opinion = {
+			target = scope:claim_1_holder
+			modifier = pleased_opinion
+			opinion = 15
+		}
+		add_gold = -50
+		ai_chance = {
+			base = 100
+			modifier = {
+				factor = 0.3
+				has_trait = vengeful
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = wrathful
+			}
+			modifier = {
+				factor = 2
+				has_trait = forgiving
+			}
+		}
+	}
+}

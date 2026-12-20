@@ -1,0 +1,16 @@
+{
+  "worker": "Claude (이 세션의 에이전트가 작업자 역할)",
+  "state": "state/hereward_1066.json",
+  "concepts": [
+    {"id": "c1", "p": 0.38, "pitch": "케임브리지셔 청구권을 앞세워 기르스의 영지를 친다", "uses": ["player", "claim_1", "claim_1_holder"]},
+    {"id": "c2", "p": 0.24, "pitch": "노르웨이·노르만 동시 침공 속에서 해럴드와 윌리엄 중 누구에게 칼을 팔지 고른다", "uses": ["player", "k_england_holder", "d_normandy_holder"]},
+    {"id": "c3", "p": 0.16, "pitch": "아내 투르피다가 플랑드르로 돌아가자 하고, 보두앵은 옛 빚을 갚으라 한다. 잉글랜드의 혼란은 기회다", "uses": ["player", "spouse", "contact_1", "claim_1_holder"]},
+    {"id": "c4", "p": 0.13, "pitch": "늪지 산적단 부하들이 약탈 몫을 두고 들고일어난다", "uses": ["player"]},
+    {"id": "c5", "p": 0.09, "pitch": "붙잡은 노르웨이 전령의 편지에 기르스가 하랄과 내통한다는 글이 있다. 진위는 모른다", "uses": ["player", "claim_1_holder", "k_norway_holder", "k_england_holder"]}
+  ],
+  "selection": {
+    "rule": "플레이어 외 엔티티 2개 이상 + 바닐라 헤러워드 체인과 겹치지 않음 → p 낮은 순",
+    "rejected": {"c4": "플레이어 외 엔티티 0개", "c1": "통과했지만 p가 가장 높음(전형)"},
+    "picked": ["c5", "c3"]
+  }
+}
