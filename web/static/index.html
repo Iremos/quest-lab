@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>quest-lab — 세이브로 만든 퀘스트, 코드로 검증</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --ink:#1c1a17; --muted:#6b645a; --line:#e4ded3; --paper:#f7f4ee; --card:#ffffff;
+  --gold:#b08a3e; --gold-soft:#f3ead6; --red:#b3402f; --red-soft:#f8e3de; --green:#3f7d4e; --green-soft:#e2f0e5;
+  --ev-bg:#2a241d; --ev-ink:#efe6d4; --ev-line:#5a4a33; --blue:#3a5f8a;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,"Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:14px;line-height:1.55}
+header{padding:28px 40px 20px;border-bottom:1px solid var(--line);background:#fff}
+header h1{margin:0;font-size:26px;letter-spacing:-.02em}
+header h1 span{color:var(--gold)}
+header p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;font-size:12.5px}
+.flow b{background:var(--gold-soft);color:#6d5320;padding:4px 10px;border-radius:999px;font-weight:600}
+.flow i{color:var(--muted);font-style:normal;align-self:center}
+main{max-width:1320px;margin:0 auto;padding:24px 40px 60px}
+section{margin-top:28px}
+h2{font-size:17px;margin:0 0 4px;letter-spacing:-.01em}
+h2 small{font-weight:500;color:var(--muted);font-size:13px;margin-left:8px}
+.lead{color:var(--muted);margin:0 0 14px;font-size:13.5px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:1.1fr 1fr 1fr}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.box h3{margin:0 0 10px;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.who{display:flex;align-items:baseline;gap:10px}
+.who .nm{font-size:22px;font-weight:700}
+.who .sub{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.chip{background:#f1ede5;border-radius:6px;padding:2px 8px;font-size:12px}
+.chip.t{background:var(--gold-soft);color:#6d5320}
+.skills{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
+.sk{text-align:center;background:#faf8f4;border:1px solid var(--line);border-radius:8px;padding:6px 0}
+.sk b{display:block;font-size:17px}
+.sk span{font-size:11px;color:var(--muted)}
+.rel{list-style:none;margin:0;padding:0}
+.rel li{padding:7px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px}
+.rel li:last-child{border:0}
+.rel em{font-style:normal;color:var(--muted);font-size:12.5px;text-align:right}
+.bar{display:grid;grid-template-columns:34px 1fr 46px;align-items:center;gap:8px;margin:7px 0}
+.bar .track{background:#f1ede5;border-radius:4px;height:22px;position:relative;overflow:hidden}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:#e6dfd2;border-radius:4px}
+.bar.pick .fill{background:#e9cf94}
+.bar .txt{position:absolute;left:8px;top:2px;font-size:12px;white-space:nowrap;overflow:hidden;right:6px;text-overflow:ellipsis}
+.bar.pick .txt{color:#4d3a12;font-weight:700}
+.bar.rej .txt{text-decoration:line-through;color:#9a9286}
+.bar .p{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;text-align:right}
+.bar .id{font-weight:700;font-size:12px;color:var(--muted)}
+.big{display:flex;gap:18px;align-items:center;margin:4px 0 10px}
+.big div{flex:1;text-align:center}
+.big b{display:block;font-size:30px;letter-spacing:-.02em}
+.big span{color:var(--muted);font-size:12px}
+.arrow{flex:0!important;color:var(--muted);font-size:20px}
+.mini{font-size:12.5px;color:var(--muted)}
+.loopitem{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line);font-size:12.5px}
+.tag{font-size:11px;font-weight:700;border-radius:5px;padding:1px 7px;white-space:nowrap}
+.tag.fail{background:var(--red-soft);color:var(--red)}
+.tag.pass{background:var(--green-soft);color:var(--green)}
+.tag.warn{background:#fbf0d9;color:#8a6414}
+/* play area */
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:7px 14px;font:inherit;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--ink);color:#fff}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;font:inherit;cursor:pointer}
+.btn:hover{border-color:var(--gold)}
+.play{display:grid;grid-template-columns:1.35fr .9fr;gap:16px}
+.event{background:var(--ev-bg);color:var(--ev-ink);border-radius:12px;border:2px solid var(--ev-line);box-shadow:0 6px 20px rgba(0,0,0,.18);overflow:hidden}
+.event .head{padding:12px 18px;border-bottom:1px solid var(--ev-line);display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#3a3127,#2a241d)}
+.event .head b{font-size:17px;color:#f3dfb2}
+.event .head span{font-size:12px;color:#b9a882}
+.event .portraits{display:flex;gap:10px;padding:12px 18px 0}
+.pt{background:#3b3226;border:1px solid var(--ev-line);border-radius:8px;padding:6px 10px;font-size:12px;color:#d9c9a5}
+.event .desc{padding:12px 18px 6px;font-size:14.5px;line-height:1.75;white-space:pre-wrap}
+.event .opts{padding:8px 14px 16px;display:grid;gap:7px}
+.opt{background:#3b3226;border:1px solid var(--ev-line);border-radius:8px;padding:9px 12px;text-align:left;color:var(--ev-ink);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:#c9a45a;background:#463b2c}
+.opt:disabled{opacity:.45;cursor:not-allowed}
+.opt .t{font-weight:600}
+.opt .fx{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.fxc{font-size:11.5px;background:#2a241d;border:1px solid var(--ev-line);border-radius:5px;padding:1px 6px;color:#d6c7a6}
+.fxc.up{color:#9fd3a6}.fxc.down{color:#e6a093}.fxc.go{color:#9cc0ea}
+.opt .lock{font-size:11.5px;color:#e6a093;margin-top:4px}
+.opt.flag{outline:2px solid #e06a55}
+.end{padding:20px 18px;text-align:center;color:#cbb88f}
+.side .box{margin-bottom:12px}
+.statet{width:100%;border-collapse:collapse;font-size:12.5px}
+.statet td{padding:4px 0;border-bottom:1px dashed var(--line)}
+.statet td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.d{font-weight:700}.d.up{color:var(--green)}.d.down{color:var(--red)}
+.trail{font-size:12px;color:var(--muted);margin-top:8px}
+.verdict{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.verdict .v{font-size:20px;font-weight:800;letter-spacing:.02em}
+.verdict .v.pass{color:var(--green)}.verdict .v.fail{color:var(--red)}
+.issue{border-left:3px solid var(--red);background:var(--red-soft);border-radius:6px;padding:7px 10px;margin:6px 0;font-size:12.5px;cursor:pointer}
+.issue.warn{border-color:#c79a2c;background:#fbf0d9}
+.issue code{font-size:11.5px;background:rgba(0,0,0,.06);padding:0 4px;border-radius:4px}
+.issue .st{font-weight:700;margin-right:6px}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.stg{text-align:center;border-radius:7px;padding:5px 0;font-size:11.5px;border:1px solid var(--line)}
+.stg b{display:block;font-size:12.5px}
+.stg.ok{background:var(--green-soft);border-color:#bfdcc6}
+.stg.bad{background:var(--red-soft);border-color:#ebc1b8}
+.graphbox{margin-top:16px}
+svg text{font-family:Pretendard,"Noto Sans KR","Noto Sans CJK KR",sans-serif}
+.faults{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.fbtn{text-align:left;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.fbtn:hover{border-color:var(--red)}
+.fbtn.on{border-color:var(--red);background:var(--red-soft)}
+.fbtn small{color:var(--muted);font-size:11.5px}
+.result{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:13.5px}
+.result.ok{background:var(--green-soft)}
+.result.miss{background:var(--red-soft)}
+.note{font-size:12.5px;color:var(--muted);background:#faf8f4;border:1px dashed var(--line);border-radius:8px;padding:9px 12px;margin-top:10px}
+table.inj{border-collapse:collapse;width:100%;font-size:12.5px}
+table.inj td,table.inj th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:24px}
+@media (max-width:1000px){.g3,.play{grid-template-columns:1fr}main,header{padding-left:18px;padding-right:18px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>quest-lab <span>·</span> 세이브로 만든 퀘스트, 코드로 검증</h1>
+  <p>Crusader Kings III 세이브에서 캐릭터 상태를 읽어 <b>그 사람이 아니면 성립하지 않는 퀘스트</b>를 만들고, 세이브를 정답 데이터로 삼아 코드로 걸러 냅니다.</p>
+  <div class="flow"><b>세이브 읽기</b><i>→</i><b>콘셉트 5개+확률 (VS)</b><i>→</i><b>퀘스트 생성</b><i>→</i><b>검증 S1~S4</b><i>→</i><b>실패 사유로 재생성</b><i>→</i><b>CK3 모드로 내보내기</b></div>
+</header>
+<main>
+  <section>
+    <h2>1. 세이브에서 읽은 캐릭터 <small id="savedate"></small></h2>
+    <p class="lead">평문 자동저장(160MB, 생존 인물 3만 4천여 명)에서 약 7초. 퀘스트가 부를 수 있는 인물·칭호와, 코드로 대조할 세계 사실을 뽑습니다.</p>
+    <div class="grid g3">
+      <div class="box" id="player"></div>
+      <div class="box"><h3>주변 인물과 세계</h3><ul class="rel" id="rels"></ul></div>
+      <div class="box"><h3>루프 결과</h3><div id="loop"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. 콘셉트 5개와 확률 <small>Verbalized Sampling</small></h2>
+    <p class="lead">가장 그럴듯한 하나만 받으면 늘 "청구권 전쟁"으로 쏠립니다. 확률과 함께 5개를 받고, 규칙을 통과한 것 중 확률이 낮은 쪽을 고릅니다.</p>
+    <div class="box" id="concepts"></div>
+  </section>
+
+  <section>
+    <h2>3. 퀘스트를 직접 플레이하고 검증 결과 보기</h2>
+    <p class="lead">선택지를 누르면 효과가 헤러워드의 상태에 쌓입니다. v1(첫 생성)과 v2(검증 후 재생성)를 바꿔 보세요. 빨간 테두리는 검증기가 걸어 둔 곳입니다.</p>
+    <div class="toolbar">
+      <div class="seg" id="qtabs"></div>
+      <div class="seg" id="vtabs"></div>
+      <button class="btn" id="restart">처음부터</button>
+      <span class="mini" id="injnote"></span>
+    </div>
+    <div class="play">
+      <div>
+        <div class="event" id="event"></div>
+        <div class="box graphbox"><h3>퀘스트 그래프 <span class="mini">— 노드를 누르면 그 이벤트로 이동</span></h3><div id="graph"></div></div>
+      </div>
+      <div class="side">
+        <div class="box"><h3>검증</h3><div id="verdict"></div></div>
+        <div class="box"><h3>헤러워드의 상태 변화</h3><div id="state"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. 결함을 넣어 보기</h2>
+    <p class="lead">위에서 고른 퀘스트의 <b>검증을 통과한 최신 버전</b>에 결함을 하나 넣으면 서버에서 검증기가 바로 다시 돕니다. 위의 이벤트 카드와 그래프도 결함이 들어간 퀘스트로 바뀝니다.</p>
+    <div class="faults" id="faults"></div>
+    <div id="injresult"></div>
+    <div class="box" style="margin-top:14px"><h3>전체 주입 평가</h3><div id="injtable"></div>
+      <div class="note">주입기와 검증기를 같은 쪽이 만들었으므로, 이 표는 "설계한 검사가 의도대로 작동한다"는 확인입니다. 실제 성능의 근거는 위 루프에서 생성 중에 실제로 나온 결함 3건입니다. 앞뒤 서사 모순(Finding Flawed Fictions 방식)은 코드가 아니라 생성자와 다른 LLM이 판정하는 단계로 분리해 두었습니다.</div>
+    </div>
+  </section>
+</main>
+<footer>quest-lab · 데모는 미리 생성된 퀘스트를 쓰며 LLM을 호출하지 않습니다 · 검증과 결함 주입은 서버에서 실시간 실행</footer>
+
+<script>
+const TR = {ambitious:"야심",vengeful:"복수심",wrathful:"분노",education_martial_3:"군사 교육 3",lifestyle_blademaster:"검술가",forder:"도하 전문가",adventurer:"모험가",gallowsbait:"교수대감",fickle:"변덕",gregarious:"사교적",education_stewardship_2:"관리 교육 2",callous:"냉혹",generous:"관대",diligent:"근면",strategist:"전략가",open_terrain_expert:"평지 전문가",honest:"정직",deceitful:"기만",greedy:"탐욕",craven:"겁쟁이",content:"만족",compassionate:"자애",calm:"침착",forgiving:"관용",paranoid:"편집증"};
+const SK = {diplomacy:"외교",martial:"군사",stewardship:"관리",intrigue:"음모",learning:"학식",prowess:"무용"};
+const REL = {rival:"라이벌",nemesis:"숙적",friend:"친구",lover:"연인"};
+const STAGE = {S1:"구조",S2:"참조",S3:"시뮬레이션",S4:"AI 성격"};
+const LV = {minor:"소",medium:"중",major:"대"};
+let OV, cur = {qid:null, ver:null, quest:null, report:null, injected:null};
+let sim;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const name = a => a === "player" ? "헤러워드" : (OV.entities[a]?.display || OV.entities[a]?.name || a);
+const nameMsg = s => esc(s).replace(/\b(player|spouse|contact_1|claim_1_holder|k_england_holder|k_norway_holder|d_normandy_holder|d_flanders_holder)\b/g, a => name(a));
+const fill = s => esc(s).replace(/\{(\w+)\}/g, (_, a) => `<b>${esc(name(a))}</b>`);
+
+async function api(path, body){
+  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
+  if(!r.ok) throw new Error(await r.text()); return r.json();
+}
+
+function renderTop(){
+  $("#savedate").textContent = `세이브 날짜 ${OV.save_date}`;
+  const p = OV.entities.player;
+  $("#player").innerHTML = `<h3>플레이어</h3>
+    <div class="who"><span class="nm">헤러워드 “${esc(p.nickname||"")}”</span><span class="sub">${p.age}세 · 땅 없는 모험가</span></div>
+    <div class="chips">${p.traits.map(t=>`<span class="chip t">${TR[t]||t}</span>`).join("")}</div>
+    <div class="skills">${Object.entries(p.skills).map(([k,v])=>`<div class="sk"><b>${v}</b><span>${SK[k]}</span></div>`).join("")}</div>
+    <div class="mini" style="margin-top:8px">금화 ${p.gold} · 위신 ${p.prestige}</div>`;
+  const E = OV.entities, rows = [];
+  if(E.spouse) rows.push([`아내 <b>${name("spouse")}</b>`, `${E.spouse.age}세 · ${E.spouse.traits.map(t=>TR[t]||t).join(", ")}`]);
+  if(E.contact_1) rows.push([`연줄 <b>${name("contact_1")}</b>`, `플랑드르 공작 · ${E.contact_1.age}세`]);
+  if(E.claim_1) rows.push([`청구권 <b>${esc(E.claim_1.name)}</b>`, `보유자 ${name("claim_1_holder")} (${E.claim_1_holder.age}세)`]);
+  if(E.k_england_holder) rows.push([`잉글랜드 왕 <b>${name("k_england_holder")}</b>`, `${E.k_england_holder.age}세`]);
+  OV.wars.filter(w=>w.defender===E.k_england_holder?.id).forEach(w=>rows.push([`전쟁 <b>${esc(w.name)}</b>`, "진행 중"]));
+  $("#rels").innerHTML = rows.map(r=>`<li><span>${r[0]}</span><em>${r[1]}</em></li>`).join("");
+  const loop = OV.loop, first = loop.filter(l=>l.version===1), last = Object.values(loop.reduce((m,l)=>(m[l.quest]=(m[l.quest]?.version||0)>l.version?m[l.quest]:l,m),{}));
+  const caught = first.reduce((n,l)=>n+l.fail.length,0);
+  $("#loop").innerHTML = `<div class="big"><div><b>${first.filter(l=>l.pass).length}/${first.length}</b><span>첫 생성 통과</span></div><div class="arrow">→</div><div><b>${last.filter(l=>l.pass).length}/${last.length}</b><span>재생성 1회 후</span></div></div>
+    <div class="mini">생성 중 실제로 나온 결함 <b>${caught}건</b>을 코드가 잡음</div>
+    ${first.flatMap(l=>l.fail.map(f=>`<div class="loopitem"><span class="tag fail">${l.quest} v1</span><span>${({fact_age:"기르스 나이를 “마흔셋”으로 씀 — 세이브는 34세",dominated:"고를 이유가 없는 선택지 (다른 선택지가 모든 면에서 나음)"})[f]||f}</span></div>`)).join("")}`;
+  const C = OV.concepts, picked = new Set(C.selection.picked), rej = C.selection.rejected||{};
+  $("#concepts").innerHTML = C.concepts.map(c=>`<div class="bar ${picked.has(c.id)?"pick":""} ${rej[c.id]?"rej":""}" title="${esc(rej[c.id]||"")}">
+      <span class="id">${c.id}</span><div class="track"><div class="fill" style="width:${Math.max(c.p/0.4*100,12)}%"></div><span class="txt">${esc(c.pitch)}${picked.has(c.id)?" — 선택":""}${rej[c.id]?` — ${esc(rej[c.id])}`:""}</span></div><span class="p">p ${c.p.toFixed(2)}</span></div>`).join("") +
+    `<div class="mini" style="margin-top:6px">규칙: 플레이어 외 인물 2명 이상 · 바닐라 헤러워드 체인과 겹치지 않음 → 통과한 것 중 p 낮은 순</div>`;
+  $("#qtabs").innerHTML = Object.entries(OV.quests).map(([id,q])=>`<button data-q="${id}">${esc(q.title)}</button>`).join("");
+  $("#qtabs").onclick = e => { const b=e.target.closest("button"); if(b) load(b.dataset.q, Math.max(...OV.quests[b.dataset.q].versions)); };
+  const groups = {}; OV.faults.forEach(f=>(groups[f.group] ||= []).push(f));
+  $("#faults").innerHTML = OV.faults.map(f=>`<button class="fbtn" data-f="${f.key}"><span>${esc(f.label)}</span><small>${esc(f.group)}</small></button>`).join("");
+  $("#faults").onclick = e => { const b=e.target.closest(".fbtn"); if(b) injectFault(b.dataset.f); };
+  const byF = {}; OV.injection.rows.forEach(r=>{(byF[r.fault] ||= []).push(r.detected)});
+  const lbl = Object.fromEntries(OV.faults.map(f=>[f.key,f]));
+  const tot = OV.injection.rows.filter(r=>r.detected).length;
+  $("#injtable").innerHTML = `<div class="big" style="justify-content:flex-start"><div style="flex:0 0 auto;text-align:left"><b>${tot}/${OV.injection.rows.length}</b><span>탐지 (${Object.keys(byF).length}개 유형 × 퀘스트 2개)</span></div><div style="flex:0 0 auto;text-align:left;margin-left:24px"><b>0/${OV.injection.clean.length}</b><span>깨끗한 원본 오탐</span></div></div>
+   <table class="inj"><tr><th>묶음</th><th>넣은 결함</th><th>탐지</th></tr>${Object.entries(Object.entries(byF).reduce((g,[k,v])=>{const G=lbl[k]?.group||"기타";(g[G] ||= {labels:[],hit:0,n:0});g[G].labels.push(lbl[k]?.label||k);g[G].hit+=v.filter(Boolean).length;g[G].n+=v.length;return g},{})).map(([G,x])=>`<tr><td><b>${esc(G)}</b></td><td>${x.labels.map(esc).join(" · ")}</td><td>${x.hit}/${x.n}</td></tr>`).join("")}</table>`;
+}
+
+async function load(qid, ver){
+  const d = await api(`/api/quest/${qid}/${ver}`);
+  Object.assign(cur, {qid, ver, quest:d.quest, report:d.report, injected:null});
+  document.querySelectorAll(".fbtn").forEach(b=>b.classList.remove("on"));
+  $("#injresult").innerHTML = ""; $("#injnote").textContent = "";
+  renderTabs(); start();
+}
+function renderTabs(){
+  document.querySelectorAll("#qtabs button").forEach(b=>b.classList.toggle("on", b.dataset.q===cur.qid));
+  $("#vtabs").innerHTML = OV.quests[cur.qid].versions.map(v=>`<button data-v="${v}" class="${v===cur.ver&&!cur.injected?"on":""}">v${v}${v===1?" 첫 생성":" 재생성"}</button>`).join("");
+  $("#vtabs").onclick = e => { const b=e.target.closest("button"); if(b) load(cur.qid, +b.dataset.v); };
+}
+
+function issuesAt(id){ return (cur.report.issues||[]).filter(i => i.where===id || i.where.startsWith(id+".")); }
+function start(){
+  const p = OV.entities.player;
+  sim = {gold:p.gold, prestige:p.prestige, piety:p.piety, stress:0, flags:new Set(), mods:{}, rel:{}, op:{}, hooks:[], trail:[], eid:cur.quest.events.find(e=>e.entry)?.id};
+  sim.base = {gold:p.gold, prestige:p.prestige, piety:p.piety, stress:0};
+  renderEvent(); renderVerdict(); renderGraph(); renderState();
+}
+function ok(c){
+  const p = OV.entities.player;
+  if(c.cond==="has_trait") return (c.char&&c.char!=="player" ? OV.entities[c.char]?.traits||[] : p.traits).includes(c.trait);
+  if(c.cond==="not_trait") return !ok({...c,cond:"has_trait"});
+  if(c.cond==="min_gold") return sim.gold>=c.value;
+  if(c.cond==="min_prestige") return sim.prestige>=c.value;
+  if(c.cond==="min_skill") return (p.skills[c.skill]||0)>=c.value;
+  if(c.cond==="has_flag") return sim.flags.has(c.key);
+  if(c.cond==="not_flag") return !sim.flags.has(c.key);
+  return false;
+}
+function condText(c){
+  const p = OV.entities.player;
+  if(c.cond==="min_skill") return `${SK[c.skill]} ${c.value} 이상 (현재 ${p.skills[c.skill]})`;
+  if(c.cond==="min_gold") return `금화 ${c.value} 이상 (현재 ${Math.round(sim.gold)})`;
+  if(c.cond==="has_trait") return `특성: ${TR[c.trait]||c.trait}`;
+  if(c.cond==="has_flag") return `플래그 필요: ${c.key}`;
+  if(c.cond==="not_flag") return `플래그 없어야 함: ${c.key}`;
+  return c.cond;
+}
+function fxText(x){
+  const m = OV && cur.quest.modifiers?.find(m=>m.key===x.key);
+  switch(x.type){
+    case "add_gold": return [`금화 ${x.value>0?"+":""}${x.value}`, x.value>0?"up":"down"];
+    case "add_prestige": return [`위신 ${x.value>0?"+":""}${x.value}`, x.value>0?"up":"down"];
+    case "add_piety": return [`신앙 ${x.value>0?"+":""}${x.value}`, x.value>0?"up":"down"];
+    case "stress": { const [l,d]=x.level.split("_"); return [`스트레스 ${d==="gain"?"↑":"↓"}${LV[l]}`, d==="gain"?"down":"up"]; }
+    case "add_modifier": return [`${m?m.desc:x.key} (${x.years}년)`, ""];
+    case "add_flag": return [`플래그 ${x.key}`, ""];
+    case "remove_flag": return [`플래그 제거 ${x.key}`, ""];
+    case "set_relation": return [`${name(x.target)}: ${REL[x.relation]||x.relation}`, "down"];
+    case "add_opinion": return [`${name(x.target)} 호감 ${x.value>0?"+":""}${x.value}`, x.value>0?"up":"down"];
+    case "add_hook": return [`${name(x.target)}의 약점 확보`, "up"];
+    case "add_trait": return [`특성 +${TR[x.trait]||x.trait}`, ""];
+    case "trigger_event": return [`→ ${x.event} (${x.days}일 뒤)`, "go"];
+    default: return [x.type, ""];
+  }
+}
+function renderEvent(){
+  const ev = cur.quest.events.find(e=>e.id===sim.eid);
+  const box = $("#event");
+  if(!ev){ box.innerHTML = `<div class="head"><b>체인 종료</b><span>${esc(cur.quest.title)}</span></div><div class="end">이 경로가 끝났습니다. 오른쪽에 최종 상태가 있습니다.<br><br><button class="btn" onclick="start()">처음부터 다시</button></div>`; return; }
+  const bad = new Set(issuesAt(ev.id).map(i=>i.where));
+  box.innerHTML = `<div class="head"><b>${fill(ev.title)}</b><span>${esc(ev.id)}${ev.entry?" · 진입":""}</span></div>
+    <div class="portraits">${(ev.portraits||[]).map(a=>`<span class="pt">${esc(name(a))}</span>`).join("")}</div>
+    <div class="desc">${fill(ev.desc)}</div>
+    <div class="opts">${ev.options.map(o=>{
+      const can = (o.conditions||[]).every(ok);
+      const fx = o.effects.map(x=>{const [t,c]=fxText(x); return `<span class="fxc ${c}">${esc(t)}</span>`}).join("");
+      return `<button class="opt ${bad.has(ev.id+"."+o.id)||bad.has(ev.id)&&issuesAt(ev.id).some(i=>i.msg.includes(o.id+"가")||i.msg.includes(o.id+"와"))?"flag":""}" data-o="${o.id}" ${can?"":"disabled"}>
+        <div class="t">${fill(o.text)}</div><div class="fx">${fx}</div>
+        ${can?"":`<div class="lock">조건 미충족: ${(o.conditions||[]).filter(c=>!ok(c)).map(condText).join(", ")}</div>`}
+        ${(o.conditions||[]).length&&can?`<div class="lock" style="color:#b9a882">조건: ${o.conditions.map(condText).join(", ")}</div>`:""}
+      </button>`}).join("")}</div>`;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(ev, ev.options.find(o=>o.id===b.dataset.o)));
+}
+function choose(ev, o){
+  for(const x of o.effects){
+    if(["add_gold","add_prestige","add_piety"].includes(x.type)) sim[x.type.slice(4)] += x.value;
+    else if(x.type==="stress"){ const [l,d]=x.level.split("_"); sim.stress += ({minor:1,medium:2,major:3})[l]*(d==="gain"?1:-1); }
+    else if(x.type==="add_flag") sim.flags.add(x.key);
+    else if(x.type==="remove_flag") sim.flags.delete(x.key);
+    else if(x.type==="add_modifier"){ const m=cur.quest.modifiers?.find(m=>m.key===x.key); sim.mods[m?m.desc:x.key]=x.years; }
+    else if(x.type==="set_relation") sim.rel[name(x.target)] = REL[x.relation]||x.relation;
+    else if(x.type==="add_opinion") sim.op[name(x.target)] = (sim.op[name(x.target)]||0)+x.value;
+    else if(x.type==="add_hook") sim.hooks.push(name(x.target));
+  }
+  sim.trail.push(`${ev.id}.${o.id}`);
+  const nxt = o.effects.find(x=>x.type==="trigger_event");
+  sim.eid = nxt ? nxt.event : null;
+  renderEvent(); renderState(); renderGraph();
+}
+function renderState(){
+  const d = (k,unit="") => { const v=Math.round((sim[k]-sim.base[k])*10)/10; return v? `<span class="d ${(k==="stress"?-v:v)>0?"up":"down"}">${v>0?"+":""}${v}${unit}</span>` : `<span class="mini">±0</span>`; };
+  const decs = (cur.quest.decisions||[]).filter(x=>x.requires_flags.every(f=>sim.flags.has(f)));
+  $("#state").innerHTML = `<table class="statet">
+    <tr><td>금화</td><td>${Math.round(sim.gold)} ${d("gold")}</td></tr>
+    <tr><td>위신</td><td>${Math.round(sim.prestige)} ${d("prestige")}</td></tr>
+    <tr><td>스트레스 (단계 합)</td><td>${d("stress")}</td></tr>
+    <tr><td>수정치</td><td>${Object.entries(sim.mods).map(([k,v])=>`${esc(k)} ${v}년`).join("<br>")||"—"}</td></tr>
+    <tr><td>관계·호감</td><td>${[...Object.entries(sim.rel).map(([k,v])=>`${esc(k)}: ${v}`), ...Object.entries(sim.op).map(([k,v])=>`${esc(k)} ${v>0?"+":""}${v}`), ...sim.hooks.map(h=>`${esc(h)}의 약점`)].join("<br>")||"—"}</td></tr>
+    <tr><td>플래그</td><td>${[...sim.flags].map(esc).join("<br>")||"—"}</td></tr>
+    <tr><td>열린 디시전</td><td>${decs.map(x=>esc(x.title)).join("<br>")||"—"}</td></tr></table>
+    <div class="trail">경로: ${sim.trail.join(" → ")||"(시작 전)"}</div>`;
+}
+function renderVerdict(){
+  const r = cur.report, fails = r.issues.filter(i=>i.severity==="fail");
+  const st = s => !r.issues.some(i=>i.stage===s&&i.severity==="fail");
+  $("#verdict").innerHTML = `<div class="verdict"><span class="v ${r.pass?"pass":"fail"}">${r.pass?"PASS":"FAIL"}</span><span class="mini">fail ${r.fail} · warn ${r.warn} · 경로 ${r.paths.length}개 시뮬레이션</span></div>
+    <div class="stages">${["S1","S2","S3","S4"].map(s=>`<div class="stg ${st(s)?"ok":"bad"}"><b>${s}</b>${STAGE[s]}</div>`).join("")}</div>
+    ${r.issues.map(i=>`<div class="issue ${i.severity}" data-w="${esc(i.where)}"><span class="st">${i.stage} ${STAGE[i.stage]}</span><code>${esc(i.code)}</code><div>${nameMsg(i.msg)}</div><div class="mini">위치: ${esc(i.where)}</div></div>`).join("") || `<div class="mini">걸린 곳이 없습니다.</div>`}
+    ${cur.quest.changelog&&!cur.injected?`<div class="note"><b>이 버전에서 고친 것</b><br>${cur.quest.changelog.map(esc).join("<br>")}</div>`:""}`;
+  $("#verdict").querySelectorAll(".issue").forEach(el=>el.onclick=()=>{
+    const ev = cur.quest.events.find(e=>el.dataset.w===e.id||el.dataset.w.startsWith(e.id+"."));
+    if(ev){ sim.eid = ev.id; renderEvent(); renderGraph(); }
+  });
+}
+function renderGraph(){
+  const evs = cur.quest.events, depth = {}, entry = evs.find(e=>e.entry);
+  const q = entry?[[entry.id,0]]:[];
+  while(q.length){ const [id,dd]=q.shift(); if(id in depth) continue; depth[id]=dd;
+    const e=evs.find(x=>x.id===id); if(!e) continue;
+    e.options.forEach(o=>o.effects.filter(x=>x.type==="trigger_event").forEach(x=>q.push([x.event,dd+1]))); }
+  evs.forEach(e=>{ if(!(e.id in depth)) depth[e.id] = Math.max(0,...Object.values(depth))+1; });
+  const cols = {}; evs.forEach(e=>(cols[depth[e.id]] ||= []).push(e));
+  const W=210,H=58,GX=90,GY=26, pos={};
+  const ncol = Math.max(...Object.keys(cols).map(Number))+1, maxRows = Math.max(...Object.values(cols).map(c=>c.length));
+  Object.entries(cols).forEach(([c,list])=>list.forEach((e,i)=>pos[e.id]={x:20+c*(W+GX), y:20+i*(H+GY)+((maxRows-list.length)*(H+GY))/2}));
+  const endX = 20+ncol*(W+GX), width = endX+90, height = 40+maxRows*(H+GY);
+  let edges="", nodes="";
+  evs.forEach(e=>{ const a=pos[e.id];
+    e.options.forEach((o,k)=>{ const link=o.effects.find(x=>x.type==="trigger_event");
+      const y1=a.y+14+k*((H-20)/Math.max(1,e.options.length-1||1));
+      const bad = issuesAt(e.id).some(i=>i.where===e.id+"."+o.id);
+      const col = bad?"#b3402f":"#b9ae9c";
+      if(link && pos[link.event]){ const b=pos[link.event]; const x2=b.x, y2=b.y+H/2;
+        const back = x2<=a.x;
+        const path = back ? `M${a.x+W},${y1} C${a.x+W+70},${y1+90} ${x2-70},${y2+90} ${x2},${y2}` : `M${a.x+W},${y1} C${a.x+W+45},${y1} ${x2-45},${y2} ${x2},${y2}`;
+        edges += `<path d="${path}" fill="none" stroke="${col}" stroke-width="${bad?2.2:1.4}" marker-end="url(#ar)"/>`;
+        edges += `<text x="${a.x+W+6}" y="${y1-3}" font-size="10.5" fill="#8a8172">${o.id}</text>`;
+      } else if(link){ edges += `<line x1="${a.x+W}" y1="${y1}" x2="${a.x+W+40}" y2="${y1}" stroke="#b3402f" stroke-width="2" stroke-dasharray="4 3"/><text x="${a.x+W+44}" y="${y1+4}" font-size="10.5" fill="#b3402f">${esc(link.event)} ✕</text>`; }
+      else { edges += `<line x1="${a.x+W}" y1="${y1}" x2="${a.x+W+22}" y2="${y1}" stroke="${col}" stroke-width="1.2"/><circle cx="${a.x+W+26}" cy="${y1}" r="3.5" fill="${col}"/><text x="${a.x+W+33}" y="${y1+4}" font-size="10.5" fill="#8a8172">${o.id} 끝</text>`; }
+    });
+  });
+  evs.forEach(e=>{ const a=pos[e.id], bad=issuesAt(e.id).length>0, here=e.id===sim.eid, visited=sim.trail.some(t=>t.startsWith(e.id+"."));
+    nodes += `<g class="node" data-e="${e.id}" style="cursor:pointer"><rect x="${a.x}" y="${a.y}" width="${W}" height="${H}" rx="9" fill="${here?"#2a241d":visited?"#f3ead6":"#fff"}" stroke="${bad?"#b3402f":here?"#2a241d":"#d8d0c2"}" stroke-width="${bad?2.4:1.2}"/>
+      <text x="${a.x+12}" y="${a.y+22}" font-size="12.5" font-weight="700" fill="${here?"#f3dfb2":"#1c1a17"}">${esc(e.title.replace(/\{(\w+)\}/g,(_,x)=>name(x)))}</text>
+      <text x="${a.x+12}" y="${a.y+41}" font-size="11" fill="${here?"#b9a882":"#8a8172"}">${esc(e.id)} · 선택지 ${e.options.length}${e.entry?" · 진입":""}${bad?" · 검증 실패":""}</text></g>`; });
+  const facts = (cur.report.issues||[]).filter(i=>["facts","flags","-"].includes(i.where)||!evs.some(e=>i.where===e.id||i.where.startsWith(e.id+".")));
+  $("#graph").innerHTML = `<svg viewBox="0 0 ${width} ${height}" width="100%" style="max-height:${height}px"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9b917f"/></marker></defs>${edges}${nodes}</svg>
+    ${facts.length?`<div class="mini" style="margin-top:6px">그래프 밖 결함: ${facts.map(i=>`<span class="tag ${i.severity}">${esc(i.code)}</span> ${nameMsg(i.msg)}`).join(" · ")}</div>`:""}`;
+  $("#graph").querySelectorAll(".node").forEach(n=>n.onclick=()=>{ sim.eid=n.dataset.e; renderEvent(); renderGraph(); });
+}
+async function injectFault(f){
+  try{
+    const vmax = Math.max(...OV.quests[cur.qid].versions); cur.ver = vmax;
+    const d = await api("/api/inject", {qid:cur.qid, ver:vmax, fault:f});
+    cur.quest = d.quest; cur.report = d.report; cur.injected = f;
+    document.querySelectorAll(".fbtn").forEach(b=>b.classList.toggle("on", b.dataset.f===f));
+    const hit = d.report.issues.filter(i=>d.expected.includes(i.code));
+    $("#injresult").innerHTML = `<div class="result ${d.detected?"ok":"miss"}"><b>${d.detected?"잡았습니다":"놓쳤습니다"}</b> — 넣은 결함: ${esc(d.label)}<br>${hit.map(i=>`<span class="tag fail">${i.stage} ${esc(i.code)}</span> ${nameMsg(i.msg)}`).join("<br>")}</div>`;
+    $("#injnote").innerHTML = `<span class="tag fail">결함 주입 중</span> ${esc(d.label)} — 버전 버튼을 누르면 원래대로`;
+    renderTabs(); start();
+  }catch(e){ $("#injresult").innerHTML = `<div class="result miss">${esc(e.message)}</div>`; }
+}
+(async()=>{ OV = await api("/api/overview"); renderTop(); const q0=Object.keys(OV.quests)[1]||Object.keys(OV.quests)[0]; await load(q0, 1); })();
+</script>
+</body>
+</html>

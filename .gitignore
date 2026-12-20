@@ -2,3 +2,4 @@ ref/
 data/
 *.ck3
 __pycache__/
+space_build/
